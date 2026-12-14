@@ -1,6 +1,6 @@
 # Interview Prep Drills
 
-Practice questions for CS, backend, DevOps, cloud and AI interviews: 30 topics, about 500 questions.
+Practice questions for CS, backend, DevOps, cloud and AI interviews: 31 topics, about 530 questions.
 
 **Live site:** https://adssib.github.io/InterviewPrep/
 
