@@ -21,8 +21,8 @@ HEADER FIELDS
             estimate  = back-of-envelope numbers
             checklist = things to verify (use - [ ] items)
 - topic:  links it to a quiz drill. Use one of:
-            dsa os networking linux java-oop java-concurrency design-patterns testing sql
-            js-react git docker kubernetes terraform cloud cloud-native cicd-sre deployment
+            dsa os networking linux embedded java-oop java-concurrency design-patterns testing sql
+            js-react git c-cpp debugging docker kubernetes terraform cloud cloud-native cicd-sre deployment
             observability system-design api-design llm rag fine-tuning mcp skills agents
           (leave it empty if nothing fits)
 - tags:   optional, comma separated
