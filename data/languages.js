@@ -568,7 +568,31 @@ addTopic("c-code", G, "C Code Reading: Works or Breaks", "Real blocks of C to re
    "void (*signal(int sig, void (*func)(int)))(int);"],
   ["What is `ops` here?", ["A pointer to an array of 3 functions that take two ints and return an int", "An array of 3 pointers to functions that take two ints and return an int", "A function that takes two ints and returns an array of 3 pointers to int", "A pointer to a function that returns an array of 3 ints for any two ints"], 1,
    "`ops[3]`: an array of 3. `*`: of pointers. `(int, int)`: to functions taking two ints. `int`: returning int. This is a dispatch table: `ops[i](a, b)` calls the i-th function, a common replacement for a `switch`.",
-   "int (*ops[3])(int, int) = {add, sub, mul};"]
+   "int (*ops[3])(int, int) = {add, sub, mul};"],
+  ["Is the last line valid, and what is true afterwards?", ["Valid: `x` is now 296, and `a` still points to `x`", "Valid: `a` now points to address 0x128, and `x` is still 0", "Invalid: a hexadecimal value cannot be stored through a pointer", "Invalid: `*a` is an address, so it cannot hold the number 0x128"], 0,
+   "`*a` is the int that `a` points to, so this is the same as `x = 0x128;`. `0x128` is just the number 296 written in hexadecimal (1 × 256 + 2 × 16 + 8). `printf(\"%d %x\", x, x)` prints `296 128`.",
+   "int x = 0;\nint *a = &x;\n*a = 0x128;"],
+  ["The star is missing on the last line. What does that line do?", ["The same thing: `x` becomes 296, as `a` and `*a` mean the same here", "It tries to make `a` point at address 0x128; `x` is untouched, and the compiler complains", "It sets both `a` and `x` to 296, as the pointer and the int are linked", "It sets `x` to 296 and then moves `a` on to the next int in memory"], 1,
+   "Without the star you are assigning to the pointer itself. An int is not a pointer, so the compiler warns or errors. If you force it with a cast, `a` holds an address you do not own, and `*a` will most likely crash. Embedded code does this on purpose for hardware registers.",
+   "int x = 0;\nint *a = &x;\na = 0x128;"],
+  ["After this runs, what is `x`?", ["9, because `b` was set from `*a`, so it refers to `x`", "9, because every variable set from a pointer shares its memory", "5, because `b` is a separate int that got a copy of the value", "It is undefined, because `b` and `*a` now overlap in memory"], 2,
+   "`int b = *a;` reads the value 5 and stores a copy in a new variable. There is no link between `b` and `x` afterwards. Only a pointer, or `*a`, reaches `x`.",
+   "int x = 5;\nint *a = &x;\nint b = *a;\nb = 9;"],
+  ["After this runs, what is `x`?", ["5, because `b` is a copy of `a`, so it has its own int", "5, because only the first pointer to a variable can change it", "It is undefined, because two pointers may not share an address", "9, because `a` and `b` both hold the address of `x`"], 3,
+   "Copying a pointer copies the address, not the int. Now two pointers lead to the same `x`, so a write through either one changes it. This is called aliasing.",
+   "int x = 5;\nint *a = &x;\nint *b = a;\n*b = 9;"],
+  ["After this runs, what are `x` and `y`?", ["`x` is 7 and `y` is 1", "`x` is 1 and `y` is 1", "`x` is 5 and `y` is 1", "`x` is 7 and `y` is 7"], 0,
+   "`*a = y;` copies the value 7 into `x`. It does not make `a` point to `y`, and it creates no link between the two variables, so changing `y` later leaves `x` at 7.",
+   "int x = 5, y = 7;\nint *a = &x;\n*a = y;\ny = 1;"],
+  ["After this runs, what are `x` and `y`?", ["`x` is 1 and `y` is 7", "`x` is 5 and `y` is 1", "`x` is 1 and `y` is 1", "`x` is 7 and `y` is 1"], 1,
+   "`a = &y;` repoints the pointer; `x` is left alone and keeps its 5. The write through `*a` then lands in `y`. Compare with the previous question: `*a = y` copies a value, `a = &y` changes the target.",
+   "int x = 5, y = 7;\nint *a = &x;\na = &y;\n*a = 1;"],
+  ["What does this print?", ["`3`, as the middle star turns the rest into a pointer", "`6`, as the first star doubles the value of `x`", "`9`, as it multiplies `x` by `x`", "Nothing: `* *` is a syntax error"], 2,
+   "The same symbol means two things. Before a pointer with nothing on its left it is a dereference; between two values it is multiplication. So this is `(*a) * (*a)`, which is 3 × 3.",
+   "int x = 3;\nint *a = &x;\nprintf(\"%d\\n\", *a * *a);"],
+  ["After this runs, what is `x`?", ["4, and `a` has moved on to the next int", "5, as `*a + 1` only reads the value", "4, as `*a` is a copy and the write is lost", "5, and `a` still points to `x`"], 3,
+   "`*a` on the right reads 4. `*a` on the left is the place to store the result. So this is `x = x + 1;`. The pointer itself is never changed.",
+   "int x = 4;\nint *a = &x;\n*a = *a + 1;"]
 ]);
 
 addTopic("c-memory-bugs", G, "C Memory Bugs: Find It", "Blocks of C with a memory bug to name: leaks, use after free, double free, dangling pointers, overflows and wrong sizes. A few are correct, so read carefully.", [
