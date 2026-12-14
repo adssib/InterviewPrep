@@ -57,6 +57,8 @@ Questions live in `data/*.js`. Each topic is one `addTopic(...)` call, and each 
 
 The third value is the index of the correct option. Options are shuffled when displayed, so put the correct one anywhere.
 
+Write each wrong option as a believable misconception from the same area, in the same shape and about the same length as the correct one, so the answer can't be guessed from its form. The validator enforces the length part: it fails if a topic's correct option is the longest in more than 45% of its questions, or if one correct option is more than 1.6 times as long as the longest wrong one.
+
 To add a new topic group, add its name to `GROUP_ORDER` in `assets/app.js`. To add a new data file, add a `<script>` tag for it in `index.html` before `assets/app.js`.
 
 No build step; it's plain HTML, CSS and JS.
